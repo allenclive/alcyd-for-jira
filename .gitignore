@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+*.db-journal
+*.db-shm
+*.db-wal
+.vscode/
+.idea/
