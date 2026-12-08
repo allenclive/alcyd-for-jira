@@ -4,7 +4,7 @@
 
 Turn any standard Jira issue into a live, structured SEV-1 incident command center powered by **Atlassian Forge UI Kit**, **Forge Storage**, and an **Atlassian Rovo Agent**.
 
-* **Demo Video (3 min 09):** https://youtu.beDRXLyo6iilo
+* **Demo Video (3 min 09):** https://youtu.be/DRXLyo6iilo
 * **Demo Jira Instance:** https://one-atlas-jqem.atlassian.net
 * **Source Repository:** https://github.com/allenclive/alcyd-for-jira
 
