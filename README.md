@@ -16,3 +16,7 @@ Turn any standard Jira issue into a live, structured SEV-1 incident command cent
 ## Public Forge Installation Link
 Set-Location "D:\ALCYD\CODEGEIST\war-room-forge" $link = Get-Clipboard Add-Content "README.md" "`n## Public Forge Installation Link`n$link`n" -Encoding UTF8 git add README.md git commit -m "docs: add public Atlassian Forge installation link" git push 
 
+
+## Public Forge Installation Link
+alcyd-copy { Set-Location "D:\ALCYD\CODEGEIST\war-room-forge" $link = Get-Clipboard Add-Content "README.md" "`n## Public Forge Installation Link`n$link`n" -Encoding UTF8 git add README.md git commit -m "docs: add public Atlassian Forge installation link" git push } 
+
