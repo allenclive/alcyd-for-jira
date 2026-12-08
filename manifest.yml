@@ -1,0 +1,60 @@
+modules:
+  jira:issuePanel:
+    - key: war-room-forge-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: War Room
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: war-room-postmortem-agent
+      name: War Room Post-Mortem
+      description: Rédige des résumés exécutifs et post-mortems à partir des incidents War Room Jira.
+      prompt: >
+        Tu es l’agent de post-mortem de War Room. Pour résumer un incident, appelle
+        l’action read-war-room-incident avec sa clé Jira. Produis en français un
+        résumé exécutif puis un post-mortem structuré avec impact, chronologie,
+        cause racine, résolution, leçons apprises et actions de suivi. Utilise
+        uniquement les faits renvoyés par l’action. N’invente jamais une cause,
+        un impact ou une action; indique « Non documenté » si l’information manque.
+        Si aucune clé d’issue n’est disponible, demande-la à l’utilisateur.
+      conversationStarters:
+        - Rédige le post-mortem de l’incident Jira
+        - Résume la chronologie et la sévérité de l’incident
+      actions:
+        - read-war-room-incident
+  action:
+    - key: read-war-room-incident
+      name: Lire et résumer un incident War Room
+      function: rovo-incident-summary
+      actionVerb: GET
+      description: >
+        Récupère la sévérité et la chronologie War Room d’une issue Jira accessible
+        à l’utilisateur, puis retourne les faits et un brouillon structuré de
+        résumé exécutif et de post-mortem.
+      inputs:
+        issueKey:
+          title: Clé de l’issue Jira
+          type: string
+          required: true
+          description: Clé de l’issue Jira à résumer, par exemple OPS-123.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: rovo-incident-summary
+      handler: index.rovoIncidentSummary
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/fbff4be8-5a98-4379-9248-1bcde5d6fbb9
