@@ -1,0 +1,12 @@
+{
+  "name": "alcyd-for-jira",
+  "version": "0.1.0",
+  "main": "src/index.tsx",
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/ui": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
